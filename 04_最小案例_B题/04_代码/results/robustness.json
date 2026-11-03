@@ -1,0 +1,127 @@
+{
+  "manshift_integer_vs_continuous": {
+    "integer_expected_cost_yuan": 53328.021,
+    "continuous_expected_cost_yuan": 52506.4102,
+    "difference_yuan": 821.611,
+    "difference_share": 0.015407,
+    "note": "把日级人·班由整数改为连续，期望成本下降的幅度即整数化带来的额外成本上界。"
+  },
+  "dist_window": {
+    "recent30_yuan": 53328.021,
+    "all90_yuan": 52876.6441,
+    "safety_stock_recent30": {
+      "W1": 1227.7347,
+      "W2": 1800.0,
+      "W3": 1079.6313
+    },
+    "safety_stock_all90": {
+      "W1": 1099.7403,
+      "W2": 1800.0,
+      "W3": 1008.5411
+    },
+    "note": "全窗口分布把 90 天前的较低需求水平计入，均值偏低，因此安全库存与期望成本随之变化。"
+  },
+  "time_budget": {
+    "runs": {
+      "3s": {
+        "obj": 53328.021,
+        "dual_bound": 53193.8829,
+        "gap": 0.002515
+      },
+      "8s": {
+        "obj": 53328.021,
+        "dual_bound": 53205.2976,
+        "gap": 0.002301
+      },
+      "30s": {
+        "obj": 53326.3198,
+        "dual_bound": 53223.2156,
+        "gap": 0.001933
+      }
+    },
+    "obj_spread_yuan": 1.701,
+    "note": "三个时间预算下的上界解差异，用于说明 8 秒预算足够稳定。"
+  },
+  "daily_aggregation_check": {
+    "day1_picked_units": {
+      "W1": 977.547,
+      "W2": 1399.0,
+      "W3": 752.0
+    },
+    "q3_day1_labor_yuan": 2672.0,
+    "q2_shift_level_labor_yuan": 2672.0,
+    "difference_yuan": 0.0,
+    "difference_share": 0.0,
+    "manshift_q2": {
+      "W1": 8,
+      "W2": 9,
+      "W3": 7
+    },
+    "note": "把问题 3 的日级人力拆回问题 2 的班次级排班，人工成本的变化即日内时限约束的代价。"
+  },
+  "seed_repeats": {
+    "runs": [
+      {
+        "seed": 20260901,
+        "obj": 53328.021,
+        "S_W1": 1227.7347,
+        "S_W2": 1800.0,
+        "S_W3": 1079.6313,
+        "holdout_unmet_share": 0.11848,
+        "holdout_cost": 255315.74,
+        "gap": 0.002301
+      },
+      {
+        "seed": 20260902,
+        "obj": 53509.7772,
+        "S_W1": 1428.3536,
+        "S_W2": 1800.0,
+        "S_W3": 1013.0,
+        "holdout_unmet_share": 0.11848,
+        "holdout_cost": 255221.84,
+        "gap": 0.002579
+      },
+      {
+        "seed": 20260903,
+        "obj": 53484.8874,
+        "S_W1": 1120.4756,
+        "S_W2": 1800.0,
+        "S_W3": 1137.6313,
+        "holdout_unmet_share": 0.11848,
+        "holdout_cost": 255340.21,
+        "gap": 0.002561
+      },
+      {
+        "seed": 20260904,
+        "obj": 53781.0665,
+        "S_W1": 1500.0,
+        "S_W2": 1800.0,
+        "S_W3": 821.0,
+        "holdout_unmet_share": 0.11848,
+        "holdout_cost": 255381.74,
+        "gap": 0.002411
+      },
+      {
+        "seed": 20260905,
+        "obj": 53554.8186,
+        "S_W1": 1182.6062,
+        "S_W2": 1800.0,
+        "S_W3": 1200.0,
+        "holdout_unmet_share": 0.11848,
+        "holdout_cost": 255215.68,
+        "gap": 0.001997
+      }
+    ],
+    "n": 5,
+    "obj_mean": 53531.714,
+    "obj_std": 163.459,
+    "obj_range": [
+      53328.021,
+      53781.067
+    ],
+    "obj_cv": 0.003053,
+    "holdout_unmet_share_mean": 0.11848,
+    "holdout_unmet_share_std": 0.0,
+    "note": "场景抽样是本模型唯一的随机来源；5 次重复给出期望成本与样本外缺货占比的波动。"
+  }
+}

@@ -1,0 +1,171 @@
+% !TEX program = xelatex
+% 全国大学生数学建模竞赛（CUMCM）论文模板
+% 对齐《全国大学生数学建模竞赛论文格式规范（2026 年修订稿）》：
+%   纸质版第 1 页承诺书、第 2 页编号专用页、第 3 页摘要页（页码从 1 起，页脚中部）
+%   第 4 页起为正文，不设目录，正文不超过 30 页，正文之后为附录
+%   电子版第一页必须是摘要页：改用同目录的 main_electronic.tex 编译，前两页自动去掉
+% 编译：xelatex 两遍（交叉引用与页码收敛）；纸质版 main.tex，电子版 main_electronic.tex
+
+\documentclass[12pt,a4paper,oneside,fontset=windows]{ctexart}
+
+% ---------- 版心：上下左右页边距各 2.5 cm ----------
+\usepackage[margin=2.5cm,headsep=0.6cm,footskip=0.9cm]{geometry}
+
+% ---------- 字体：中文宋体/黑体，西文 Times New Roman ----------
+% 换机器若无 windows 字体集，把 fontset 改为 fandol。
+\ctexset{
+  section = {format = {\heiti\zihao{4}}, beforeskip = 1.4ex plus .5ex, afterskip = 0.9ex plus .2ex},
+  subsection = {format = {\heiti\zihao{-4}}, beforeskip = 1.1ex plus .3ex, afterskip = 0.6ex plus .1ex},
+  subsubsection = {format = {\heiti\zihao{-4}}},
+}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+
+% ---------- 数学、图表、代码 ----------
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx,float,booktabs,longtable,multirow,array}
+\usepackage{listings,xcolor,enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[font=small,labelfont=bf,labelsep=quad]{caption}
+
+% 公式编号：（章-序号），如（5-2）
+\numberwithin{equation}{section}
+\renewcommand{\theequation}{\thesection-\arabic{equation}}
+
+% 表编号：（章-序号），如 表 5-1；图仍按全文顺序编号（图 1、图 2……）
+\numberwithin{table}{section}
+\renewcommand{\thetable}{\thesection-\arabic{table}}
+
+% 上标引用（GB/T 7714 顺序编码制）
+\newcommand{\upcite}[1]{\textsuperscript{[#1]}}
+
+% 行距与段落
+\linespread{1.35}\selectfont
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.15em plus 1pt}
+
+% 页码：页脚中部，无页眉（页眉容易泄露身份信息，且规范未要求）
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\zihao{-4}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\zihao{-4}\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------- 纸质版 / 电子版开关 ----------
+\newif\ifprintcopy
+\printcopytrue            % 默认纸质版：含承诺书与编号专用页
+\ifdefined\CUMCMELECTRONIC
+  \printcopyfalse       % 电子版：由 main_electronic.tex 预定义旗标，前两页不输出
+\fi
+
+% ---------- 标题与关键词 ----------
+\newcommand{\papertitle}[1]{\def\ptitle{#1}}
+\newcommand{\paperkeywords}[1]{\def\pkeywords{#1}}
+\papertitle{社区团购前置仓的调运与拣货排班优化}
+\paperkeywords{调运优化；混合整数线性规划；班次排班；两阶段随机规划；场景法；灵敏度分析}
+
+% ---------- 摘要专用页：标题 + 摘要 + 关键词，控制在一页内 ----------
+\newenvironment{abspage}{%
+  \begin{center}{\heiti\zihao{3}\ptitle}\end{center}%
+  \vspace{0.6em}%
+  \begin{center}{\heiti\zihao{4}摘\quad 要}\end{center}%
+  \vspace{0.4em}%
+}{%
+  \par\vspace{0.7em}%
+  {\heiti\zihao{-4}关键词：}{\zihao{-4}\pkeywords\par}%
+}
+
+% ---------- 附录代码块 ----------
+\lstdefinestyle{cumcmcode}{
+  language=Python, basicstyle=\fontsize{8pt}{9.6pt}\ttfamily,
+  keywordstyle=\color{blue}, commentstyle=\color{gray}, stringstyle=\color{teal},
+  frame=single, framesep=3pt, rulecolor=\color{black!45},
+  breaklines=true, showspaces=false, showstringspaces=false, tabsize=4,
+  xleftmargin=6pt, xrightmargin=6pt, aboveskip=6pt, belowskip=2pt,
+}
+\lstnewenvironment{Code}[1][]{\lstset{style=cumcmcode,#1}}{}
+
+% ---------- 图：按 \textwidth 比例插入；图内字号过小要重画图，不要缩图 ----------
+\newcommand{\paperfig}[3]{%
+  \begin{figure}[!ht]
+    \centering
+    \includegraphics[width=#1\textwidth]{figures/#2.pdf}
+    \caption{#3}
+    \label{fig:#2}
+  \end{figure}
+}
+
+\begin{document}
+
+% ============ 纸质版前两页：电子版不输出 ============
+\ifprintcopy
+  \pagestyle{empty}
+  \input{sections/0_commitment}
+  \clearpage
+  \input{sections/0_idpage}
+  \clearpage
+\fi
+
+% ============ 第 3 页：摘要专用页，页码从这里 = 1 ============
+\setcounter{page}{1}
+\pagestyle{fancy}
+\begin{abspage}
+  本文研究社区团购前置仓的日调运与拣货排班联合优化问题：中心仓按班次向三个前置仓发货，一趟车只服务
+  一个仓，货到后须当日 18:00 前拣完，未满足需求按件计损。附件的 90 天日度记录共 272 行，经规则化清洗
+  保留 270 行，据此冻结设计日需求与单位拣货工时两个关键口径。
+
+  问题一取工作日非高温记录的 95\,百分位数得到设计日需求 1107.4、1521.3、812.0 件，建立含固定发车费用的
+  运输与缺货的混合整数线性规划模型，用分支定界求解，最小日成本 6207.03 元，由运输变动成本 3503.88 元、
+  4 趟发车的固定成本 720.00 元与缺货损失 1983.15 元构成；缺货 440.7 件全部出现在 W1，占其需求的
+  12.81\%，当日 3000 件运力全部用满。线性松弛下界 5937.03 元把整数化代价限定在 270.00 元（4.35\%）以内，
+  故所给方案为该模型意义下的最优方案。
+
+  问题二以问题一的到货量 666.7、1521.3、812.0 件为工作量，由附件回归估计单位拣货工时
+  0.032735、0.024852、0.035370 人时/件（$R^2$ 0.819 至 0.861），建立带累计履约前缀和约束的班次排班模型，
+  得三仓人·班 6、10、8（合计 24），人工成本 2672.00 元，延期 0.0 件；该人数与按履约要求折算的手算下界
+  完全一致，说明无冗余人力。
+
+  问题三把需求建为随机量，用留出期之前 30 个日期拟合的截断正态生成 12 个等概率场景，建立以期初安全库存
+  为一阶段、逐日发运与拣货为二阶段的两阶段随机规划模型，最优安全库存 1227.73、1800.00、1079.63 件，
+  期望总成本 53328.02 元（一阶段 4856.71 元与二阶段期望成本 48471.31 元），对偶下界 53205.30 元，
+  已证间隙 0.2301\%。在留出期 30 个日期上，该方案的缺货件数占比 11.848\%，比均值需求确定性方案低
+  0.232 个百分点（相对改善 1.92\%），总成本低 956.60 元。
+
+  模型检验包括 31 项逐约束机器校验（全部通过，最大违反量 $1.0\times10^{-4}$ 件）、退化情形与极端情形的
+  手算对照，以及场景数、波动幅度、运力、成本系数、随机种子与整数化口径的灵敏度和结构鲁棒性分析：
+  人·班整数化使成本上升 821.61 元（1.54\%），5 个种子的期望成本变异系数 0.31\%，日级聚合与班次级细化
+  在代表日上相差 0.00 元，各项扰动下结论方向不变。本文模型可移植到中心仓向多个网点的的日配与仓内作业
+  联合排产场景，缺点是把日内班次结构聚合为日级产能，且未考虑人员跨仓共享。
+
+\end{abspage}
+\clearpage
+
+% ============ 第 4 页起：正文（规范明确要求不要目录） ============
+\input{sections/1_restatement}
+\input{sections/2_analysis}
+\input{sections/3_assumptions}
+\input{sections/4_data}
+\input{sections/5_problem1}
+\input{sections/6_problem2}
+\input{sections/7_problem3}
+\input{sections/8_sensitivity}
+\input{sections/9_evaluation}
+
+% ============ AI 工具使用声明：位置固定在参考文献之前 ============
+\input{sections/ai_statement}
+
+% ============ 参考文献 ============
+\input{references}
+
+% ============ 附录：页数不限，纸质版须与正文装订 ============
+\clearpage
+\appendix
+\ctexset{appendix/number=附录~\Alph{section}}
+\renewcommand{\thesection}{附录~\Alph{section}}
+\renewcommand{\thetable}{\Alph{section}-\arabic{table}}
+
+\input{sections/A_support_files}
+\input{sections/A_code}
+
+\end{document}

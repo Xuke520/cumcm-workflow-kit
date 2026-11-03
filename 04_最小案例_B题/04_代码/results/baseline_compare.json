@@ -1,0 +1,81 @@
+{
+  "q1_optimal_vs_proportional": {
+    "optimal_cost_yuan": 6207.025,
+    "proportional_cost_yuan": 6959.908,
+    "saving_yuan": 752.883,
+    "saving_share": 0.10817,
+    "optimal_unmet_by_wh": {
+      "W1": 440.7,
+      "W2": 0.0,
+      "W3": 0.0
+    },
+    "proportional_unmet_by_wh": {
+      "W1": 141.841,
+      "W2": 194.855,
+      "W3": 104.005
+    },
+    "note": "平均分运不看缺货损失差异，把运力按需求比例摊开；差额即按损失定价分配运力的价值。"
+  },
+  "q3_holdout": {
+    "random_plan": {
+      "n_holdout_days": 30,
+      "holdout_range": [
+        "2026-07-31",
+        "2026-08-29"
+      ],
+      "total_cost_yuan": 255315.74,
+      "mean_daily_cost_yuan": 8510.52,
+      "demand_units": 103110.0,
+      "unmet_units_total": 12216.44,
+      "unmet_units_by_wh": {
+        "W1": 11698.28,
+        "W2": 81.83,
+        "W3": 436.33
+      },
+      "unmet_share": 0.11848,
+      "days_with_unmet": 28,
+      "ship_units_by_wh": {
+        "W1": 20450.0,
+        "W2": 43556.2,
+        "W3": 22780.0
+      },
+      "labor_cost_yuan": 77016.0
+    },
+    "mean_plan": {
+      "n_holdout_days": 30,
+      "holdout_range": [
+        "2026-07-31",
+        "2026-08-29"
+      ],
+      "total_cost_yuan": 256272.34,
+      "mean_daily_cost_yuan": 8542.41,
+      "demand_units": 103110.0,
+      "unmet_units_total": 12455.9,
+      "unmet_units_by_wh": {
+        "W1": 11937.73,
+        "W2": 81.83,
+        "W3": 436.33
+      },
+      "unmet_share": 0.1208,
+      "days_with_unmet": 29,
+      "ship_units_by_wh": {
+        "W1": 20240.1,
+        "W2": 43556.2,
+        "W3": 23097.7
+      },
+      "labor_cost_yuan": 76792.0
+    },
+    "naive_split": {
+      "policy": "按需求比例平均分运（不优化发车与仓容）",
+      "n_holdout_days": 30,
+      "demand_units": 103110.0,
+      "unmet_units_total": 13110.0,
+      "unmet_share": 0.12715,
+      "approx_cost_yuan": 207984.21,
+      "note": "该基准忽略仓容与拣货产能约束，仅用于显示优化空间，不作为方案。"
+    },
+    "unmet_share_reduction_abs": 0.00232,
+    "unmet_share_reduction_rel": 0.01921,
+    "cost_reduction_yuan": 956.6
+  }
+}

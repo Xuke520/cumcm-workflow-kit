@@ -1,0 +1,4 @@
+interface:
+  display_name: "题意逐句翻译"
+  short_description: "逐句拆解赛题，生成Mermaid跨问流程图与Markdown报告"
+  default_prompt: "使用 $problem-translator 从实际题目标题开始逐句拆解赛题，跳过前置竞赛与格式提示，强制生成覆盖所有问题的Mermaid跨问题流程图，并输出一个Markdown文件；仅当用户另行要求时，再用 scripts/render_html.py 把该报告渲染成单文件HTML，HTML只是同一份报告的视图，不得替代Markdown。本技能只服务本科国赛（CUMCM）；题面属于华为杯等研究生赛时停止套用国赛假设，提示改用研究生赛技能包。"

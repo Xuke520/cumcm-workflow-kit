@@ -1,0 +1,52 @@
+{
+  "arrivals_units_from_q1": {
+    "W1": 666.7,
+    "W2": 1521.3,
+    "W3": 812.0
+  },
+  "picked_units": {
+    "W1": 666.7,
+    "W2": 1521.3,
+    "W3": 812.0
+  },
+  "delay_units": {
+    "W1": 0.0,
+    "W2": 0.0,
+    "W3": 0.0
+  },
+  "manshift_used": {
+    "W1": 6,
+    "W2": 10,
+    "W3": 8
+  },
+  "cost_labor_yuan": 2672.0,
+  "cost_delay_yuan": 0.0,
+  "cost_total_yuan": 2672.0,
+  "mip_relaxation_bound": 2455.6881,
+  "hand_lower_bound_manshift": {
+    "W1": 6,
+    "W2": 10,
+    "W3": 8
+  },
+  "deadline_ratio_used": [
+    0.3,
+    0.65,
+    1.0
+  ],
+  "units_per_manshift": {
+    "W1": 122.19,
+    "W2": 160.95,
+    "W3": 113.09
+  },
+  "problem_size": "变量 21（整数 9）｜约束 21｜耗时 0.00s｜status=0｜rel_gap=0.00e+00｜节点=1",
+  "link_to_q1": {
+    "q1_total_cost_yuan": 6207.025,
+    "q1_shortage_units": {
+      "W1": 440.7,
+      "W2": 0.0,
+      "W3": 0.0
+    }
+  },
+  "seed": 20260901,
+  "seed_note": "问题 2 为确定性 MILP，输入完全来自 q1_summary.json，不依赖随机数。"
+}

@@ -1,0 +1,10 @@
+# 运行环境锁定（示例案例实测版本）
+# 解释器：Python 3.9.19（conda 环境 py39_pytorch2.3.1，Windows x64）
+# 复核命令：python -c "import numpy, scipy, pandas, matplotlib; print(...)"
+# 未列出的包（如 scikit-learn）本案例没有使用，因此不写入依赖，避免支撑材料虚胖。
+numpy==1.23.5
+scipy==1.13.1
+pandas==2.2.2
+matplotlib==3.9.2
+# 求解器：SciPy 自带 HiGHS（scipy.optimize.milp），无需另装商业求解器
+# 随机性：所有随机数来自 numpy.random.default_rng，主种子 20260901，见 config.py

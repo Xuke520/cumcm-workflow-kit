@@ -1,0 +1,36 @@
+\section{核心代码}
+
+以下清单由 \texttt{\string\lstinputlisting} 直接从 \texttt{04\_代码/} 的源文件按行号读入，
+与支撑材料 \texttt{code/} 中的文件同一份内容；行号在每段标题后注明，
+未列出的部分为文件读写、结果落盘与命令行参数处理，不影响模型结构。
+
+\subsection*{B.1\quad 冻结参数与随机种子（\texttt{config.py} 第 33 至 41 行）}
+
+\lstinputlisting[style=cumcmcode, language=Python, firstline=33, lastline=41]{../04_代码/config.py}
+
+\subsection*{B.2\quad 问题一模型组装（\texttt{solve\_q1.py} 第 24 至 54 行）}
+
+对应式(\ref{eq:q1obj}) 至式(\ref{eq:q1wh})：先建 $x,y,u$ 三类变量并写入目标系数，
+再逐条添加带题面标注的约束。
+
+\lstinputlisting[style=cumcmcode, language=Python, firstline=24, lastline=54]{../04_代码/solve_q1.py}
+
+\subsection*{B.3\quad 问题二模型与手算下界（\texttt{solve\_q2.py} 第 35 至 61 行、第 64 至 74 行）}
+
+\lstinputlisting[style=cumcmcode, language=Python, firstline=35, lastline=61]{../04_代码/solve_q2.py}
+
+\lstinputlisting[style=cumcmcode, language=Python, firstline=64, lastline=74]{../04_代码/solve_q2.py}
+
+\subsection*{B.4\quad 问题三场景生成与两阶段模型（\texttt{solve\_q3.py} 第 34 至 45 行、第 58 至 114 行）}
+
+\lstinputlisting[style=cumcmcode, language=Python, firstline=34, lastline=45]{../04_代码/solve_q3.py}
+
+\lstinputlisting[style=cumcmcode, language=Python, firstline=58, lastline=114]{../04_代码/solve_q3.py}
+
+\subsection*{B.5\quad 校验与复现入口}
+
+\texttt{check.py} 从 \texttt{results/} 的 CSV 与 JSON 反重算全部约束与目标值，
+输出 \texttt{校验输出.md} 与 \texttt{results/check\_report.json}，即第 8.5 节的 31 项校验；
+\texttt{sensitivity.py} 生成表~\ref{tab:sensq1}、表~\ref{tab:sensq3} 与 \texttt{robustness.json}；
+\texttt{run\_all.py} 按"清洗 $\rightarrow$ 三问求解 $\rightarrow$ 校验 $\rightarrow$ 灵敏度 $\rightarrow$ 成图"
+的顺序一键复现，随机主种子 20260901 写在 \texttt{config.py} 中。

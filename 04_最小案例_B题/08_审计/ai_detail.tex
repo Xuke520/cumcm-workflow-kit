@@ -1,0 +1,95 @@
+% !TEX program = xelatex
+% AI 工具使用详情（支撑材料件，与论文正文的 AI 工具使用声明、08_审计/AI使用记录.md 三处一致）
+% 编译：xelatex ai_detail.tex（两遍）
+\documentclass[12pt,a4paper,oneside,fontset=windows]{ctexart}
+\usepackage[margin=2.5cm,headsep=0.6cm,footskip=0.9cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\zihao{-4}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\linespread{1.35}\selectfont
+\setlength{\parindent}{2em}
+
+\begin{document}
+
+\begin{center}
+  {\heiti\zihao{3}AI 工具使用详情}\\[0.8em]
+  {\zihao{-4}（社区团购前置仓的调运与拣货排班优化参赛队）}
+\end{center}
+\vspace{0.4em}
+
+本件与论文正文"AI 工具使用声明"、队内《AI 使用记录》三处内容一致，
+按《全国大学生数学建模竞赛人工智能工具使用规定（2026 年试行）》的要求逐项说明。
+
+\section*{一、所用 AI 工具的名称、版本或型号}
+
+\begin{center}
+\zihao{-4}
+\begin{tabular}{p{3.2cm}p{3.0cm}p{6.0cm}}
+  \toprule
+  工具名称 & 版本/型号 & 说明 \\
+  \midrule
+  Qoder（Qoder CN 桌面版）智能体 & 0.4.11 & 编程与写作辅助的智能体环境；
+    其调用的底层模型由服务端调度，队内无法固定模型版本号，故按工具与版本记录 \\
+  \bottomrule
+\end{tabular}
+\par
+\end{center}
+
+\vspace{0.4em}
+{\zihao{-4}除上述工具外未使用其他 AI 工具；未使用任何第三方成品模型求解结果。\par}
+
+\section*{二、使用 AI 工具的主要用途与所处环节}
+
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{数据审计与清洗环节}：把题面 (P1) 至 (P11) 与附件字段整理为口径表，
+        并按规则化清洗要求实现 \texttt{clean.py}（禁止无依据的手工删除）。
+  \item \textbf{建模与编程环节}：按已冻结的式号（5-1）至（7-8）实现三问的混合整数规划模型、
+        \texttt{check.py} 约束校验与 \texttt{sensitivity.py} 灵敏度分析。
+        模型结构、假设取舍（A1 至 A11）与候选方案取舍由参赛队决定，AI 只做实现与查错。
+  \item \textbf{图表环节}：实现 9 张图的成图脚本与 2 张结构图脚本，图的数据全部取自结果文件。
+  \item \textbf{写作与排版环节}：论文文字的通读润色、LaTeX 表格宽度调整与格式自检脚本的实现。
+  \item \textbf{交付环节}：支撑材料打包脚本、匿名扫描与阶段门控台账的实现与执行；
+        包内文件清单由脚本生成，交付文件哈希写入交付登记。
+\end{enumerate}
+
+\section*{三、提示词的主要方式}
+
+采用"分阶段、给输入、要落盘"的方式：每次只提供当阶段的输入（题面原文、口径表、式号清单或结果文件），
+要求输出可运行代码或可核对的表格，并把结果写入指定文件；
+不接受未在结果文件中出现的数值。关键提示词示例：
+"按式(5-1) 至 (5-5) 建立混合整数模型，变量与约束逐条标注题面来源，结果落盘为 CSV 与 JSON，
+随机种子固定"；"从落盘结果反重算全部约束与目标值，输出违反量与判定"。
+
+\section*{四、对 AI 输出的采纳、人工修改与核验情况}
+
+\begin{center}
+\zihao{-4}
+\begin{tabular}{p{3.4cm}p{2.0cm}p{6.8cm}}
+  \toprule
+  环节 & 采纳情况 & 人工核验方式与结果 \\
+  \midrule
+  题面解读与口径 & 部分采纳 & 逐条对照题面原句核对参数编号；3 处口径歧义由队内决定并登记 \\
+  数据清洗脚本 & 采纳 & 运行后核对 272 行至 270 行、主键唯一断言、越界与重复行逐条复核 \\
+  模型式号与公式 & 采纳 & 与建模报告的式(5-1) 至 (7-8) 逐条比对；变量界与 (P1) 至 (P11) 对应复核 \\
+  求解与校验代码 & 采纳 & 31 项机器校验全部通过，最大约束违反量 $1.0\times10^{-4}$ 件；
+    退化情形与手算值 4752.715 元对照一致；变量上界写错的缺陷由手算最小算例发现并修正 \\
+  图表 & 部分采纳 & 两轮目视核验：第 1 轮发现 6 处文字重叠或越界，修改后第 2 轮通过 \\
+  正文与摘要 & 部分采纳 & 每个数值回溯到结果登记表；版面逐页目视，摘要确认在一页内 \\
+  格式与匿名自检 & 采纳 & 纸质版与电子版各跑一次格式检查并目视抽查；身份词扫描无命中 \\
+  \bottomrule
+\end{tabular}
+\par
+\end{center}
+
+\vspace{0.6em}
+{\zihao{-4}\noindent
+声明：本参赛队未把未经必要人工审查与核实的 AI 生成内容作为核心建模与分析成果提交；
+进入论文的所有数值均由队内代码在同一环境下复现。\par}
+
+\end{document}

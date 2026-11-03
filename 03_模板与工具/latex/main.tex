@@ -1,0 +1,147 @@
+% !TEX program = xelatex
+% 全国大学生数学建模竞赛（CUMCM）论文模板
+% 对齐《全国大学生数学建模竞赛论文格式规范（2026 年修订稿）》：
+%   纸质版第 1 页承诺书、第 2 页编号专用页、第 3 页摘要页（页码从 1 起，页脚中部）
+%   第 4 页起为正文，不设目录，正文不超过 30 页，正文之后为附录
+%   电子版第一页必须是摘要页：改用同目录的 main_electronic.tex 编译，前两页自动去掉
+% 编译：xelatex 两遍（交叉引用与页码收敛）；纸质版 main.tex，电子版 main_electronic.tex
+
+\documentclass[12pt,a4paper,oneside,fontset=windows]{ctexart}
+
+% ---------- 版心：上下左右页边距各 2.5 cm ----------
+\usepackage[margin=2.5cm,headsep=0.6cm,footskip=0.9cm]{geometry}
+
+% ---------- 字体：中文宋体/黑体，西文 Times New Roman ----------
+% 换机器若无 windows 字体集，把 fontset 改为 fandol。
+\ctexset{
+  section = {format = {\heiti\zihao{4}}, beforeskip = 1.4ex plus .5ex, afterskip = 0.9ex plus .2ex},
+  subsection = {format = {\heiti\zihao{-4}}, beforeskip = 1.1ex plus .3ex, afterskip = 0.6ex plus .1ex},
+  subsubsection = {format = {\heiti\zihao{-4}}},
+}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+
+% ---------- 数学、图表、代码 ----------
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx,float,booktabs,longtable,multirow,array}
+\usepackage{listings,xcolor,enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[font=small,labelfont=bf,labelsep=quad]{caption}
+
+% 公式编号：（章-序号），如（5-2）
+\numberwithin{equation}{section}
+\renewcommand{\theequation}{\thesection-\arabic{equation}}
+
+% 表编号：（章-序号），如 表 5-1；图仍按全文顺序编号（图 1、图 2……）
+\numberwithin{table}{section}
+\renewcommand{\thetable}{\thesection-\arabic{table}}
+
+% 上标引用（GB/T 7714 顺序编码制）
+\newcommand{\upcite}[1]{\textsuperscript{[#1]}}
+
+% 行距与段落
+\linespread{1.4}\selectfont
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.15em plus 1pt}
+
+% 页码：页脚中部，无页眉（页眉容易泄露身份信息，且规范未要求）
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\zihao{-4}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\zihao{-4}\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------- 纸质版 / 电子版开关 ----------
+\newif\ifprintcopy
+\printcopytrue            % 默认纸质版：含承诺书与编号专用页
+\ifdefined\CUMCMELECTRONIC
+  \printcopyfalse         % 电子版：由 main_electronic.tex 预定义旗标，前两页不输出
+\fi
+
+% ---------- 标题与关键词 ----------
+\newcommand{\papertitle}[1]{\def\ptitle{#1}}
+\newcommand{\paperkeywords}[1]{\def\pkeywords{#1}}
+\papertitle{请填写论文题目}
+\paperkeywords{关键词一；关键词二；关键词三}
+
+% ---------- 摘要专用页：标题 + 摘要 + 关键词，控制在一页内 ----------
+\newenvironment{abspage}{%
+  \begin{center}{\heiti\zihao{3}\ptitle}\end{center}%
+  \vspace{0.6em}%
+  \begin{center}{\heiti\zihao{4}摘\quad 要}\end{center}%
+  \vspace{0.4em}%
+}{%
+  \par\vspace{0.7em}%
+  {\heiti\zihao{-4}关键词：}{\zihao{-4}\pkeywords\par}%
+}
+
+% ---------- 附录代码块 ----------
+\lstdefinestyle{cumcmcode}{
+  language=Python, basicstyle=\fontsize{8pt}{9.6pt}\ttfamily,
+  keywordstyle=\color{blue}, commentstyle=\color{gray}, stringstyle=\color{teal},
+  frame=single, framesep=3pt, rulecolor=\color{black!45},
+  breaklines=true, showspaces=false, showstringspaces=false, tabsize=4,
+  xleftmargin=6pt, xrightmargin=6pt, aboveskip=6pt, belowskip=2pt,
+}
+\lstnewenvironment{Code}[1][]{\lstset{style=cumcmcode,#1}}{}
+
+% ---------- 图：按 \textwidth 比例插入；图内字号过小要重画图，不要缩图 ----------
+\newcommand{\paperfig}[3]{%
+  \begin{figure}[!ht]
+    \centering
+    \includegraphics[width=#1\textwidth]{figures/#2.pdf}
+    \caption{#3}
+    \label{fig:#2}
+  \end{figure}
+}
+
+\begin{document}
+
+% ============ 纸质版前两页：电子版不输出 ============
+\ifprintcopy
+  \pagestyle{empty}
+  \input{sections/0_commitment}
+  \clearpage
+  \input{sections/0_idpage}
+  \clearpage
+\fi
+
+% ============ 第 3 页：摘要专用页，页码从这里 = 1 ============
+\setcounter{page}{1}
+\pagestyle{fancy}
+\begin{abspage}
+  此处为摘要正文占位。摘要按连续段落写四件事：研究对象与核心问题；每个小问用了什么模型、
+  怎么求解、关键结果的数值与单位；检验与灵敏度得到的主要结论；模型的优点与适用性。
+  摘要不写流程口号，所有结论都要能在正文与支撑材料中找到同一个数。
+\end{abspage}
+\clearpage
+
+% ============ 第 4 页起：正文（规范明确要求不要目录） ============
+\input{sections/1_restatement}
+\input{sections/2_analysis}
+\input{sections/3_assumptions}
+\input{sections/4_data}
+\input{sections/5_problem1}
+\input{sections/6_problem2}
+\input{sections/7_problem3}
+\input{sections/8_sensitivity}
+\input{sections/9_evaluation}
+
+% ============ AI 工具使用声明：位置固定在参考文献之前 ============
+\input{sections/ai_statement}
+
+% ============ 参考文献 ============
+\input{references}
+
+% ============ 附录：页数不限，纸质版须与正文装订 ============
+\clearpage
+\appendix
+\ctexset{appendix/number=附录~\Alph{section}}
+\renewcommand{\thesection}{附录~\Alph{section}}
+\renewcommand{\thetable}{\Alph{section}-\arabic{table}}
+
+\input{sections/A_support_files}
+\input{sections/A_code}
+
+\end{document}

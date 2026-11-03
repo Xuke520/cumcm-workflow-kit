@@ -1,0 +1,37 @@
+\section{源程序}
+
+附录里的代码必须与支撑材料中的同一份，且运行结果与论文数字一致。以下载片方式组织：先给入口
+脚本，再给各问求解脚本；代码注释中同样不得出现身份信息。
+
+\subsection*{入口脚本 \texttt{run\_all.py}}
+
+\begin{Code}
+"""Run all solved results from clean directory."""
+from pathlib import Path
+import solve_q1, solve_q2, solve_q3
+
+SEED = 20260901
+OUT = Path("results"); OUT.mkdir(exist_ok=True)
+
+def main() -> None:
+    for mod in (solve_q1, solve_q2, solve_q3):
+        mod.run(seed=SEED, out_dir=OUT)
+    print("done: results written to", OUT)
+
+if __name__ == "__main__":
+    main()
+\end{Code}
+
+\subsection*{依赖清单 \texttt{requirements.lock.txt}}
+
+\begin{Code}
+numpy==<填写实际版本>
+scipy==<填写实际版本>
+pandas==<填写实际版本>
+matplotlib==<填写实际版本>
+scikit-learn==<填写实际版本>
+\end{Code}
+
+\subsection*{各问题求解脚本}
+
+把 \texttt{solve\_q1.py} 等脚本原样粘贴在此处。只贴真正运行的版本，不贴精简演示版。

@@ -1,0 +1,121 @@
+{
+  "safety_stock_units": {
+    "W1": 1227.7347,
+    "W2": 1800.0,
+    "W3": 1079.6313
+  },
+  "cost_first_stage_yuan": 4856.7102,
+  "cost_second_stage_expected_yuan": 48471.3108,
+  "cost_expected_total_yuan": 53328.021,
+  "solver_objective_yuan": 53328.021,
+  "cost_breakdown_expected_yuan": {
+    "transport": 22069.1876,
+    "trip_fixed": 3435.0,
+    "holding": 2600.0227,
+    "shortage": 678.4338,
+    "labor": 19688.6667
+  },
+  "expected_shortage_units_by_wh": {
+    "W1": 97.3757,
+    "W2": 8.2311,
+    "W3": 29.7517
+  },
+  "expected_ship_units_by_wh": {
+    "W1": 6001.6396,
+    "W2": 8461.1856,
+    "W3": 4405.867
+  },
+  "expected_manshift_by_wh": {
+    "W1": 60.33,
+    "W2": 66.17,
+    "W3": 50.42
+  },
+  "n_scenarios": 12,
+  "horizon_days": 7,
+  "relax_manshift": false,
+  "time_limit_seconds": 8.0,
+  "hit_time_limit": true,
+  "dual_bound_yuan": 53205.2976,
+  "proven_rel_gap": 0.002301,
+  "problem_size": "变量 1515（整数 504）｜约束 1092｜耗时 8.00s｜status=1｜rel_gap=2.30e-03｜节点=58",
+  "build_plus_solve_seconds": 8.02,
+  "benchmark_deterministic_mean": {
+    "safety_stock_units": {
+      "W1": 1198.1784,
+      "W2": 1800.0,
+      "W3": 762.0
+    },
+    "cost_expected_total_yuan": 53640.2219,
+    "problem_size": "变量 129（整数 42）｜约束 91｜耗时 0.18s｜status=0｜rel_gap=9.88e-04｜节点=7"
+  },
+  "holdout_eval_random_plan": {
+    "n_holdout_days": 30,
+    "holdout_range": [
+      "2026-07-31",
+      "2026-08-29"
+    ],
+    "total_cost_yuan": 255315.74,
+    "mean_daily_cost_yuan": 8510.52,
+    "demand_units": 103110.0,
+    "unmet_units_total": 12216.44,
+    "unmet_units_by_wh": {
+      "W1": 11698.28,
+      "W2": 81.83,
+      "W3": 436.33
+    },
+    "unmet_share": 0.11848,
+    "days_with_unmet": 28,
+    "ship_units_by_wh": {
+      "W1": 20450.0,
+      "W2": 43556.2,
+      "W3": 22780.0
+    },
+    "labor_cost_yuan": 77016.0
+  },
+  "holdout_eval_mean_plan": {
+    "n_holdout_days": 30,
+    "holdout_range": [
+      "2026-07-31",
+      "2026-08-29"
+    ],
+    "total_cost_yuan": 256272.34,
+    "mean_daily_cost_yuan": 8542.41,
+    "demand_units": 103110.0,
+    "unmet_units_total": 12455.9,
+    "unmet_units_by_wh": {
+      "W1": 11937.73,
+      "W2": 81.83,
+      "W3": 436.33
+    },
+    "unmet_share": 0.1208,
+    "days_with_unmet": 29,
+    "ship_units_by_wh": {
+      "W1": 20240.1,
+      "W2": 43556.2,
+      "W3": 23097.7
+    },
+    "labor_cost_yuan": 76792.0
+  },
+  "holdout_eval_naive_split": {
+    "policy": "按需求比例平均分运（不优化发车与仓容）",
+    "n_holdout_days": 30,
+    "demand_units": 103110.0,
+    "unmet_units_total": 13110.0,
+    "unmet_share": 0.12715,
+    "approx_cost_yuan": 207984.21,
+    "note": "该基准忽略仓容与拣货产能约束，仅用于显示优化空间，不作为方案。"
+  },
+  "scenario_seed": 20260901,
+  "sigma_scale": 1.0,
+  "dist_window": "recent30",
+  "horizon_day_types": [
+    "weekday",
+    "weekday",
+    "weekday",
+    "weekday",
+    "weekday",
+    "holiday",
+    "holiday"
+  ],
+  "out_of_sample_improvement_unmet_share": 0.00232
+}

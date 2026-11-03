@@ -1,0 +1,88 @@
+This is XeTeX, Version 3.141592653-2.6-0.999995 (MiKTeX 24.1) (preloaded format=xelatex.fmt)
+ restricted \write18 enabled.
+entering extended mode
+(ai_detail.tex
+LaTeX2e <2026-06-01>
+L3 programming layer <2026-08-10>
+(D:\miktex\latex\tex/latex/ctex\ctexart.cls
+(D:\miktex\latex\tex/latex/ctex/config\ctexbackend.cfg)
+(D:\miktex\latex\tex/latex/l3kernel\expl3.sty
+(D:\miktex\latex\tex/latex/l3kernel\l3backend-xetex.def))
+Document Class: ctexart 2026/08/11 v2.6.5 Chinese adapter for class article (CT
+EX)
+(D:\miktex\latex\tex/latex/ctex\ctexhook.sty)
+(D:\miktex\latex\tex/latex/ctex\ctexpatch.sty)
+(D:\miktex\latex\tex/latex/base\fix-cm.sty
+(D:\miktex\latex\tex/latex/base\ts1enc.def))
+(D:\miktex\latex\tex/latex/ctex/config\ctexopts.cfg)
+(D:\miktex\latex\tex/latex/base\article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(D:\miktex\latex\tex/latex/base\size12.clo))
+(D:\miktex\latex\tex/latex/ctex/engine\ctex-engine-xetex.def
+(D:\miktex\latex\tex/xelatex/xecjk\xeCJK.sty
+(D:\miktex\latex\tex/latex/l3packages/xtemplate\xtemplate.sty)
+(D:\miktex\latex\tex/latex/fontspec\fontspec.sty
+(D:\miktex\latex\tex/latex/fontspec\fontspec-xetex.sty
+(D:\miktex\latex\tex/latex/base\fontenc.sty)
+(D:\miktex\latex\tex/latex/fontspec\fontspec.cfg)))
+(D:\miktex\latex\tex/xelatex/xecjk\xeCJK.cfg)))
+(D:\miktex\latex\tex/latex/zhnumber\zhnumber.sty
+(D:\miktex\latex\tex/latex/zhnumber\zhnumber-utf8.cfg))
+(D:\miktex\latex\tex/latex/ctex/scheme\ctex-scheme-chinese-article.def
+(D:\miktex\latex\tex/latex/ctex/config\ctex-name-utf8.cfg))
+(D:\miktex\latex\tex/latex/ctex/fontset\ctex-fontset-windows.def))
+(D:\miktex\latex\tex/latex/ctex/config\ctex.cfg)
+(D:\miktex\latex\tex/latex/geometry\geometry.sty
+(D:\miktex\latex\tex/latex/graphics\keyval.sty)
+(D:\miktex\latex\tex/generic/iftex\ifvtex.sty
+(D:\miktex\latex\tex/generic/iftex\iftex.sty))
+(D:\miktex\latex\tex/latex/geometry\geometry.cfg))
+(D:\miktex\latex\tex/latex/amsmath\amsmath.sty
+For additional information on amsmath, use the `?' option.
+(D:\miktex\latex\tex/latex/amsmath\amstext.sty
+(D:\miktex\latex\tex/latex/amsmath\amsgen.sty))
+(D:\miktex\latex\tex/latex/amsmath\amsbsy.sty)
+(D:\miktex\latex\tex/latex/amsmath\amsopn.sty))
+(D:\miktex\latex\tex/latex/amsfonts\amssymb.sty
+(D:\miktex\latex\tex/latex/amsfonts\amsfonts.sty))
+(D:\miktex\latex\tex/latex/graphics\graphicx.sty
+(D:\miktex\latex\tex/latex/graphics\graphics.sty
+(D:\miktex\latex\tex/latex/graphics\trig.sty)
+(D:\miktex\latex\tex/latex/graphics-cfg\graphics.cfg)
+(D:\miktex\latex\tex/latex/graphics-def\xetex.def)))
+(D:\miktex\latex\tex/latex/booktabs\booktabs.sty)
+(D:\miktex\latex\tex/latex/tools\longtable.sty)
+(D:\miktex\latex\tex/latex/tools\array.sty)
+(D:\miktex\latex\tex/latex/enumitem\enumitem.sty)
+(D:\miktex\latex\tex/latex/hyperref\hyperref.sty
+(D:\miktex\latex\tex/latex/kvsetkeys\kvsetkeys.sty)
+(D:\miktex\latex\tex/generic/kvdefinekeys\kvdefinekeys.sty)
+(D:\miktex\latex\tex/generic/pdfescape\pdfescape.sty
+(D:\miktex\latex\tex/generic/ltxcmds\ltxcmds.sty)
+(D:\miktex\latex\tex/generic/pdftexcmds\pdftexcmds.sty
+(D:\miktex\latex\tex/generic/infwarerr\infwarerr.sty)))
+(D:\miktex\latex\tex/latex/hycolor\hycolor.sty)
+(D:\miktex\latex\tex/latex/hyperref\nameref.sty
+(D:\miktex\latex\tex/latex/refcount\refcount.sty)
+(D:\miktex\latex\tex/generic/gettitlestring\gettitlestring.sty
+(D:\miktex\latex\tex/latex/kvoptions\kvoptions.sty)))
+(D:\miktex\latex\tex/latex/etoolbox\etoolbox.sty)
+(D:\miktex\latex\tex/generic/stringenc\stringenc.sty)
+(D:\miktex\latex\tex/latex/hyperref\pd1enc.def)
+(D:\miktex\latex\tex/generic/intcalc\intcalc.sty)
+(D:\miktex\latex\tex/latex/hyperref\puenc.def)
+(D:\miktex\latex\tex/latex/url\url.sty)
+(D:\miktex\latex\tex/generic/bitset\bitset.sty
+(D:\miktex\latex\tex/generic/bigintcalc\bigintcalc.sty)))
+(D:\miktex\latex\tex/latex/hyperref\hxetex.def
+(D:\miktex\latex\tex/latex/rerunfilecheck\rerunfilecheck.sty
+(D:\miktex\latex\tex/generic/uniquecounter\uniquecounter.sty)))
+(D:\miktex\latex\tex/latex/fancyhdr\fancyhdr.sty) (ai_detail.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: xetex
+(ai_detail.out) (ai_detail.out) (D:\miktex\latex\tex/latex/amsfonts\umsa.fd)
+(D:\miktex\latex\tex/latex/amsfonts\umsb.fd)
+[1]
+[2] (ai_detail.aux) )
+Output written on ai_detail.pdf (2 pages).
+Transcript written on ai_detail.log.

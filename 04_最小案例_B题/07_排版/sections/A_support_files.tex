@@ -1,0 +1,54 @@
+\section{支撑材料文件清单}
+
+支撑材料以 ZIP 形式与论文电子版分开提交，体积 0.16 MB（上限 20 MB），
+包内 44 个文件、4 个目录，不含参赛者姓名、学校、学院、赛区与指导教师信息。
+清单与 \texttt{package\_support.py} 的实际打包结果一致。
+
+{\zihao{-4}
+\begin{longtable}{>{\zihao{5}\ttfamily\raggedright\arraybackslash}p{5.3cm}>{\raggedright\arraybackslash}p{7.4cm}}
+  \caption{支撑材料包内文件清单}\label{tab:support}\\
+  \toprule
+  包内路径 & 作用 \\
+  \midrule
+  \endfirsthead
+  \multicolumn{2}{c}{表~\ref{tab:support}\ 续表}\\
+  \toprule
+  包内路径 & 作用 \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  README.md & 运行环境（Python 3.9.19）、依赖、入口命令与预期输出 \\
+  竞赛配置.md & 队内分工、时间轴与环境记录 \\
+  AI工具使用详情.pdf & 与论文声明一致的 AI 工具使用详情 \\
+  \addlinespace
+  code/config.py & 冻结口径、题给参数、随机种子 20260901 与求解预算 \\
+  code/clean.py & 附件审计与规则化清洗，输出 \texttt{data/} 与清洗日志 \\
+  code/gen\_attachment.py & 示例附件的生成脚本（本案例数据为人工生成，故一并提交） \\
+  code/common/milp.py & 混合整数规划模型的组装工具（变量、约束、求解封装） \\
+  code/solve\_q1.py & 问题一模型与求解，输出 \texttt{q1\_plan.csv}、\texttt{q1\_summary.json} \\
+  code/solve\_q2.py & 问题二模型与求解，读取问题一结果，输出 \texttt{q2\_plan.csv} 等 \\
+  code/solve\_q3.py & 问题三场景生成、两阶段模型、留出期滚动评估与两个基准方案 \\
+  code/check.py & 31 项约束与目标一致性校验，输出 \texttt{check\_report.json} 与 \texttt{校验输出.md} \\
+  code/sensitivity.py & 参数灵敏度、结构鲁棒性与重复试验，输出 \texttt{robustness.json} 与 \texttt{灵敏度.md} \\
+  code/run\_all.py & 一键复现入口：清洗 $\rightarrow$ 三问求解 $\rightarrow$ 校验 $\rightarrow$ 灵敏度 $\rightarrow$ 成图 \\
+  code/requirements.lock.txt & 依赖版本锁定（numpy 1.23.5、scipy 1.13.1、pandas 2.2.2、matplotlib 3.9.2） \\
+  \addlinespace
+  data/demand\_daily.csv & 原始附件（90 天 $\times$ 3 仓，272 行） \\
+  data/clean\_daily.csv & 清洗后的日度面板（270 行） \\
+  data/derived\_params.json & 冻结参数：$\beta_i$、$\alpha_i$、$d_i$、分布参数与留出期划分 \\
+  \addlinespace
+  results/ & 三问方案表与汇总表、\texttt{q3\_scenarios.csv}、两份灵敏度 CSV、
+    \texttt{robustness.json}、\texttt{baseline\_compare.json}、\texttt{check\_report.json}
+    与 \texttt{结果登记.md}（R-01 至 R-61） \\
+  \addlinespace
+  figures/ & 9 张正文图的成图脚本、\texttt{figcommon.py} 与 \texttt{contact\_sheet.py}，
+    读取 \texttt{results/} 与 \texttt{data/} 重画论文中的图 \\
+\end{longtable}
+}
+
+\vspace{0.4em}
+{\zihao{-4}\noindent
+复现入口：\texttt{cd code \&\& python run\_all.py}。随机主种子 20260901 写在 \texttt{config.py} 中，
+重复运行的结果文件逐字节一致；论文中的每一个数值都能在 \texttt{results/结果登记.md}
+中找到同一编号的行。\par}

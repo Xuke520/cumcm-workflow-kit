@@ -1,0 +1,43 @@
+\section{问题一的模型建立与求解}
+
+\subsection{模型建立}
+
+变量与目标：
+
+\begin{equation}
+  \min_{x \in \Omega}\; f(x) = \sum_{i} c_i x_i
+\end{equation}
+
+约束条件（每条注明它来自题面的哪一句）：
+
+\begin{equation}
+  \sum_i a_{ji} x_i \le b_j,\quad \text{题面第\,$\times$\,句；}\qquad x_i \ge 0 .
+\end{equation}
+
+\subsection{求解方法}
+
+写清算法、离散化方式、规模、停止准则与随机种子。若是自创或改进方法，写清与标准方法的差异
+以及为什么要改。
+
+\subsection{结果}
+
+\paperfig{0.72}{result_q1}{问题一的关键结果（占位，换成由数据图脚本生成的 PDF）}
+
+结果用具体数值与单位表述，并与附录代码的输出保持一致：
+
+\begin{center}
+\zihao{-4}
+\begin{tabular}{lrr}
+  \toprule
+  项目 & 数值 & 单位 \\
+  \midrule
+  目标函数值 & 填写 & — \\
+  关键变量 $x_1$ & 填写 & — \\
+  \bottomrule
+\end{tabular}
+\par
+\end{center}
+
+\subsection{本题结果的分析与检验}
+
+给出至少两项检验（约束满足、收敛性、极端情形、与手算或基准方法对比），并说明结论成立的范围。
